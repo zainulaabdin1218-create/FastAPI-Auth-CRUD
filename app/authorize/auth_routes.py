@@ -69,6 +69,23 @@ def login(user: UserLogin, request: Request):
     token = create_access_token({"sub": email})
 
     return {
-        "access_token": token,
-        "token_type": "bearer"
-    }
+    "access_token": token,
+    "token_type": "bearer",
+    "role": db_user["role"],
+    "email": db_user["email"]
+}
+
+
+@router.get("/users")
+def get_users(request: Request):
+    db = request.app.state.db
+
+    db.execute("""
+        SELECT id, email, role, created_at
+        FROM users
+        ORDER BY id ASC
+    """)
+
+    users = db.fetchall()
+
+    return users

@@ -8,13 +8,23 @@ from psycopg2.extras import RealDictCursor
 import time
 from fastapi import Body
 from app.authorize.utils import hash_password, verify_password, create_access_token
+from fastapi.middleware.cors import CORSMiddleware
 
 
 app = FastAPI() # try accept is used to prevent the server crash and to check  a small piece of code is working properly rather than crashing a whole server and checking and breaking down of whole code
 #front end and aback end are two different applications we use api for different applications noy for same we only call if we wnt  to execute a thing in our app
 
-     
-
+origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 class Post(BaseModel):
     
